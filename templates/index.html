@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruta Puno - App de Navegación</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Mapbox CSS -->
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet">
+
+<!-- Geocoder CSS -->
+<link
+    rel="stylesheet"
+    href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.1/mapbox-gl-geocoder.css"
+/>
+
+<!-- TU CSS -->
+<link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+
+<body>
+
+<!-- NAVBAR SUPERIOR -->
+<div class="topbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+
+    <div class="search-wrapper">
+        <div class="search-label">Buscar destino</div>
+        <div id="geocoder"></div>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h2>Opciones</h2>
+    <button id="btnRuta">Mostrar Ruta</button>
+    <button onclick="toggleTraffic()">Mostrar Tráfico</button>
+    <button onclick="zoomIn()">Acercar</button>
+    <button onclick="zoomOut()">Alejar</button>
+</div>
+
+<!-- MAPA -->
+<div id="map"></div>
+
+<!-- BOTONES FLOTANTES -->
+<div class="floating-buttons">
+    <div class="f-btn" onclick="centerPuno()">📍</div>
+    <div class="f-btn" onclick="toggleDarkMode()">🌙</div>
+</div>
+
+<!-- MAPBOX JS -->
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+
+<!-- GEOCODER JS -->
+<script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.1/mapbox-gl-geocoder.min.js"></script>
+
+<!-- TOKEN -->
+<script>
+    const MAPBOX_TOKEN = "{{ mapbox_token }}";
+</script>
+
+<!-- TU JS -->
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
